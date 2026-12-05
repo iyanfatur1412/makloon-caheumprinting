@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Makloon Caheum Printing Sublim</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .parallax-layer {
+      will-change: transform;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .tilt-card {
+      will-change: transform;
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease;
+    }
+    .scroll-row {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1), transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.2s ease;
+      will-change: opacity, transform;
+    }
+    .scroll-row.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen p-3 sm:p-4 md:p-8 relative overflow-x-hidden">
+  <!-- Latar Parallax Dekoratif -->
+  <div aria-hidden="true" class="pointer-events-none fixed inset-0 overflow-hidden -z-10">
+    <div data-parallax-speed="0.18" data-parallax-axis="both" class="parallax-layer absolute -top-24 -left-24 w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-blue-200/45 blur-3xl"></div>
+    <div data-parallax-speed="-0.24" data-parallax-axis="both" class="parallax-layer absolute top-32 -right-28 w-80 h-80 sm:w-[28rem] sm:h-[28rem] rounded-full bg-amber-200/40 blur-3xl"></div>
+    <div data-parallax-speed="0.14" data-parallax-axis="scroll" class="parallax-layer absolute bottom-10 left-1/3 w-64 h-64 sm:w-80 sm:h-80 rounded-full bg-emerald-200/40 blur-3xl"></div>
+  </div>
+
+  <div class="max-w-7xl mx-auto space-y-4 sm:space-y-6 relative">
+    <!-- Header dengan Efek Parallax Halus -->
+    <div data-parallax-speed="0.08" data-parallax-axis="scroll" class="parallax-layer flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 bg-white/80 backdrop-blur-md p-4 sm:p-5 rounded-2xl border border-slate-200/80 shadow-xs">
+      <div class="min-w-0">
+        <div class="inline-flex items-center gap-2 text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-blue-600 mb-1">
+          <span class="w-2 h-2 rounded-full bg-blue-600 animate-pulse shrink-0"></span>
+          Procces Makloon ke Caheum Printing
+        </div>
+        <h1 class="text-lg sm:text-2xl font-bold text-slate-900 leading-snug">Makloon Caheum Printing Sublim</h1>
+        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Klik kartu status untuk melihat detail lengkap.</p>
+      </div>
+    </div>
+
+    <!-- Ringkasan Status Interaktif + 3D Parallax Tilt -->
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-4">
+      <button type="button" onclick="setFilter('all')" class="tilt-card text-left bg-white/90 backdrop-blur-xs px-2.5 py-2.5 sm:p-4 rounded-xl border border-slate-200 hover:border-slate-300 hover:shadow-md cursor-pointer min-w-0">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[10px] sm:text-xs font-semibold text-slate-500 uppercase truncate">Total Data</span>
+          <span class="text-[11px] font-medium text-slate-400 hidden sm:inline">Reset</span>
+        </div>
+        <div id="count-all" class="text-lg sm:text-2xl font-bold text-slate-900 mt-0.5 sm:mt-1">0</div>
+      </button>
+
+      <button type="button" onclick="setFilter('done')" class="tilt-card text-left px-2.5 py-2.5 sm:p-4 rounded-xl border border-emerald-200 bg-emerald-50/80 hover:border-emerald-300 hover:shadow-md cursor-pointer min-w-0">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[10px] sm:text-xs font-semibold text-emerald-700 uppercase truncate">Sudah Selesai</span>
+          <span class="text-[11px] font-medium text-emerald-600 hidden sm:inline">Hijau</span>
+        </div>
+        <div id="count-done" class="text-lg sm:text-2xl font-bold text-emerald-800 mt-0.5 sm:mt-1">0</div>
+      </button>
+
+      <button type="button" onclick="setFilter('processing')" class="tilt-card text-left px-2.5 py-2.5 sm:p-4 rounded-xl border border-amber-200 bg-amber-50/80 hover:border-amber-300 hover:shadow-md cursor-pointer min-w-0">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[10px] sm:text-xs font-semibold text-amber-700 uppercase truncate">Masih Proses</span>
+          <span class="text-[11px] font-medium text-amber-600 hidden sm:inline">Kuning</span>
+        </div>
+        <div id="count-processing" class="text-lg sm:text-2xl font-bold text-amber-800 mt-0.5 sm:mt-1">0</div>
+      </button>
+
+      <button type="button" onclick="setFilter('pending')" class="tilt-card text-left px-2.5 py-2.5 sm:p-4 rounded-xl border border-rose-200 bg-rose-50/80 hover:border-rose-300 hover:shadow-md cursor-pointer min-w-0">
+        <div class="flex items-center justify-between gap-1">
+          <span class="text-[10px] sm:text-xs font-semibold text-rose-700 uppercase truncate">Belum Diproses</span>
+          <span class="text-[11px] font-medium text-rose-600 hidden sm:inline">Merah</span>
+        </div>
+        <div id="count-pending" class="text-lg sm:text-2xl font-bold text-rose-800 mt-0.5 sm:mt-1">0</div>
+      </button>
+    </div>
+
+    <!-- Filter Status & Dropdown Cabang -->
+    <div class="bg-white/90 backdrop-blur-xs p-3 sm:p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+        <span class="w-full sm:w-auto text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400 mr-1 mb-0.5 sm:mb-0">Status:</span>
+        <button type="button" data-filter="all" onclick="setFilter('all')" class="filter-btn px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-900 text-white cursor-pointer transition">Semua</button>
+        <button type="button" data-filter="done" onclick="setFilter('done')" class="filter-btn px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Sudah Selesai</button>
+        <button type="button" data-filter="processing" onclick="setFilter('processing')" class="filter-btn px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Masih Proses</button>
+        <button type="button" data-filter="pending" onclick="setFilter('pending')" class="filter-btn px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-slate-100 text-slate-700 hover:bg-slate-200 cursor-pointer transition">Belum Diproses</button>
+      </div>
+
+      <div class="flex items-center justify-between sm:justify-start gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+        <label for="branch-select" class="text-[11px] sm:text-xs font-semibold uppercase tracking-wider text-slate-400 shrink-0">Cabang:</label>
+        <select id="branch-select" onchange="selectBranch(this.value)" class="w-full sm:w-auto px-3 sm:px-3.5 py-1.5 text-xs sm:text-sm border border-slate-300 rounded-lg bg-white text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500 cursor-pointer">
+          <option value="all">Semua Cabang</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Tabel -->
+    <div class="bg-white/95 backdrop-blur-xs rounded-xl border border-slate-200 overflow-hidden shadow-xs">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="bg-slate-100/90 text-slate-700 border-b border-slate-200 text-[11px] sm:text-xs uppercase tracking-wider">
+              <th class="py-2.5 px-3 sm:py-3 sm:px-4 font-semibold">Tanggal</th>
+              <th class="py-2.5 px-3 sm:py-3 sm:px-4 font-semibold">Cabang</th>
+              <th class="py-2.5 px-3 sm:py-3 sm:px-4 font-semibold">Barang</th>
+              <th class="py-2.5 px-3 sm:py-3 sm:px-4 font-semibold">Ukuran</th>
+              <th class="py-2.5 px-3 sm:py-3 sm:px-4 font-semibold">Pcs</th>
+              <th class="py-2.5 px-3 sm:py-3 sm:px-4 font-semibold">Operator</th>
+              <th class="py-2.5 px-3 sm:py-3 sm:px-4 font-semibold">Nama Konsumen</th>
+              <th class="py-2.5 px-3 sm:py-3 sm:px-4 font-semibold">Deadline</th>
+              <th class="py-2.5 px-3 sm:py-3 sm:px-4 font-semibold">Keterangan</th>
+              <th class="py-2.5 px-3 sm:py-3 sm:px-4 font-semibold">Catatan</th>
+            </tr>
+          </thead>
+          <tbody id="table-body" class="divide-y divide-slate-200">
+            <tr>
+              <td colspan="10" class="py-8 px-4 text-center text-slate-500">Memuat data dari data.json...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Detail Pesanan -->
+  <div id="detail-modal" onclick="handleBackdropClick(event)" class="fixed inset-0 bg-slate-900/45 backdrop-blur-xs hidden items-end sm:items-center justify-center p-0 sm:p-4 z-50">
+    <div class="bg-white rounded-t-2xl sm:rounded-2xl max-w-lg w-full p-5 sm:p-6 space-y-4 shadow-xl border border-slate-200 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <span id="d-badge" class="inline-block px-2.5 py-1 text-xs font-semibold rounded-full bg-amber-100 text-amber-800 mb-2">Masih Proses</span>
+          <h2 id="d-barang" class="text-base sm:text-lg font-bold text-slate-900 break-words">Detail Pesanan</h2>
+          <p id="d-cabang" class="text-xs text-slate-500 mt-0.5">Cabang</p>
+        </div>
+        <button type="button" onclick="closeDetailModal()" class="text-slate-400 hover:text-slate-700 text-xl leading-none px-2 py-1 cursor-pointer shrink-0">&times;</button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm bg-slate-50 p-3.5 sm:p-4 rounded-xl border border-slate-200/80">
+        <div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Tanggal Masuk</div>
+          <div id="d-tanggal" class="font-medium text-slate-800 mt-0.5">-</div>
+        </div>
+        <div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Deadline</div>
+          <div id="d-deadline" class="font-semibold text-slate-900 mt-0.5">-</div>
+        </div>
+        <div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Ukuran</div>
+          <div id="d-ukuran" class="font-medium text-slate-800 mt-0.5">-</div>
+        </div>
+        <div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Jumlah (Pcs)</div>
+          <div id="d-pcs" class="font-semibold text-slate-900 mt-0.5">-</div>
+        </div>
+        <div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Operator</div>
+          <div id="d-operator" class="font-medium text-slate-800 mt-0.5">-</div>
+        </div>
+        <div>
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Nama Konsumen</div>
+          <div id="d-konsumen" class="font-medium text-slate-800 mt-0.5">-</div>
+        </div>
+        <div class="sm:col-span-2">
+          <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Catatan Produksi</div>
+          <div id="d-catatan" class="text-slate-700 mt-0.5">-</div>
+        </div>
+      </div>
+
+      <div class="flex justify-end">
+        <button type="button" onclick="closeDetailModal()" class="w-full sm:w-auto px-4 py-2 text-sm font-medium rounded-lg bg-slate-900 text-white hover:bg-slate-800 cursor-pointer">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let rows = [];
+    let filterMode = 'all';
+    let selectedBranch = 'all';
+    let rowObserver = null;
+
+    function escapeHTML(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatPcs(val) {
+      if (val === null || val === undefined || val === '') return '-';
+      const num = Number(val);
+      return Number.isFinite(num) ? `${num.toLocaleString('id-ID')} Pcs` : String(val);
+    }
+
+    function getStatusCategory(keterangan) {
+      const normalized = String(keterangan ?? '').trim().toLowerCase();
+      if (normalized.includes('belum')) return 'pending';
+      if (normalized.includes('selesai')) return 'done';
+      return 'processing';
+    }
+
+    function getBadgeClass(keterangan) {
+      const category = getStatusCategory(keterangan);
+      if (category === 'done') return 'bg-emerald-100 text-emerald-800';
+      if (category === 'pending') return 'bg-rose-100 text-rose-800';
+      return 'bg-amber-100 text-amber-800';
+    }
+
+    async function loadData() {
+      const tbody = document.getElementById('table-body');
+      tbody.innerHTML = `<tr><td colspan="10" class="py-8 px-4 text-center text-slate-500">Memuat data dari data.json...</td></tr>`;
+
+      try {
+        const response = await fetch('./data.json', { cache: 'no-store' });
+        if (!response.ok) {
+          throw new Error(`HTTP ${response.status} (${response.statusText})`);
+        }
+
+        const data = await response.json();
+        if (!Array.isArray(data)) {
+          throw new Error('Format data.json harus berupa array JSON.');
+        }
+
+        rows = data;
+        render();
+      } catch (err) {
+        console.error('Gagal memuat data.json:', err);
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="10" class="py-8 px-4 text-center text-rose-600">
+              Gagal memuat <strong>data.json</strong>. Pastikan file tersedia dan jalankan melalui web server (bukan <code>file://</code>).
+            </td>
+          </tr>
+        `;
+      }
+    }
+
+    function setFilter(mode) {
+      filterMode = mode;
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        const isActive = btn.dataset.filter === mode;
+        btn.className = `filter-btn px-3 sm:px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium cursor-pointer transition ${
+          isActive ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'
+        }`;
+      });
+      render();
+    }
+
+    function selectBranch(branch) {
+      selectedBranch = branch;
+      render();
+    }
+
+    function renderBranchDropdown() {
+      const uniqueBranches = [...new Set(rows.map(r => r.cabang).filter(Boolean))];
+      if (selectedBranch !== 'all' && !uniqueBranches.includes(selectedBranch)) {
+        selectedBranch = 'all';
+      }
+
+      const select = document.getElementById('branch-select');
+      select.innerHTML = [
+        `<option value="all">Semua Cabang</option>`,
+        ...uniqueBranches.map(b => `<option value="${escapeHTML(b)}">${escapeHTML(b)}</option>`)
+      ].join('');
+      select.value = selectedBranch;
+    }
+
+    function getFilteredRows() {
+      return rows.filter(r => {
+        const matchBranch = selectedBranch === 'all' || r.cabang === selectedBranch;
+        const statusCategory = getStatusCategory(r.keterangan);
+        const matchStatus = filterMode === 'all' || statusCategory === filterMode;
+
+        return matchBranch && matchStatus;
+      });
+    }
+
+    function setupRowScrollFadeIn() {
+      if (rowObserver) {
+        rowObserver.disconnect();
+      }
+
+      const rowElements = Array.from(document.querySelectorAll('#table-body tr.scroll-row'));
+      if (rowElements.length === 0) return;
+
+      let staggerQueue = 0;
+      let staggerTimer = null;
+
+      rowObserver = new IntersectionObserver(
+        entries => {
+          entries.forEach(entry => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            const delay = staggerQueue * 90;
+            staggerQueue += 1;
+
+            setTimeout(() => {
+              el.classList.add('is-visible');
+            }, delay);
+
+            clearTimeout(staggerTimer);
+            staggerTimer = setTimeout(() => {
+              staggerQueue = 0;
+            }, 180);
+
+            rowObserver.unobserve(el);
+          });
+        },
+        {
+          root: null,
+          rootMargin: '0px 0px -30px 0px',
+          threshold: 0.08
+        }
+      );
+
+      rowElements.forEach(el => rowObserver.observe(el));
+    }
+
+    function openDetailModal(id) {
+      const item = rows.find(r => r.id === id);
+      if (!item) return;
+
+      const badge = document.getElementById('d-badge');
+      badge.textContent = item.keterangan;
+      badge.className = `inline-block px-2.5 py-1 text-xs font-semibold rounded-full mb-2 ${getBadgeClass(item.keterangan)}`;
+
+      document.getElementById('d-barang').textContent = item.barang;
+      document.getElementById('d-cabang').textContent = `Cabang: ${item.cabang}`;
+      document.getElementById('d-tanggal').textContent = item.tanggal;
+      document.getElementById('d-deadline').textContent = item.deadline;
+      document.getElementById('d-ukuran').textContent = item.ukuran;
+      document.getElementById('d-pcs').textContent = formatPcs(item.pcs);
+      document.getElementById('d-operator').textContent = item.operator;
+      document.getElementById('d-konsumen').textContent = item.konsumen;
+      document.getElementById('d-catatan').textContent = item.catatan;
+
+      const modal = document.getElementById('detail-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function handleBackdropClick(e) {
+      if (e.target.id === 'detail-modal') {
+        closeDetailModal();
+      }
+    }
+
+    function render() {
+      renderBranchDropdown();
+
+      const doneCount = rows.filter(r => getStatusCategory(r.keterangan) === 'done').length;
+      const processingCount = rows.filter(r => getStatusCategory(r.keterangan) === 'processing').length;
+      const pendingCount = rows.filter(r => getStatusCategory(r.keterangan) === 'pending').length;
+
+      document.getElementById('count-all').textContent = rows.length;
+      document.getElementById('count-done').textContent = doneCount;
+      document.getElementById('count-processing').textContent = processingCount;
+      document.getElementById('count-pending').textContent = pendingCount;
+
+      const filtered = getFilteredRows();
+
+      const tbody = document.getElementById('table-body');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" class="py-8 px-4 text-center text-slate-500">Tidak ada data yang sesuai dengan filter.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(r => {
+        const badgeClass = getBadgeClass(r.keterangan);
+
+        return `
+          <tr onclick="openDetailModal(${r.id})" class="scroll-row hover:bg-blue-50/50 cursor-pointer group">
+            <td class="py-2.5 px-3 sm:py-3 sm:px-4 whitespace-nowrap text-slate-600">${escapeHTML(r.tanggal)}</td>
+            <td class="py-2.5 px-3 sm:py-3 sm:px-4 whitespace-nowrap font-medium text-slate-700">${escapeHTML(r.cabang)}</td>
+            <td class="py-2.5 px-3 sm:py-3 sm:px-4 font-medium text-slate-900 group-hover:text-blue-700 transition min-w-[160px] sm:min-w-0">${escapeHTML(r.barang)}</td>
+            <td class="py-2.5 px-3 sm:py-3 sm:px-4 whitespace-nowrap text-slate-600">${escapeHTML(r.ukuran)}</td>
+            <td class="py-2.5 px-3 sm:py-3 sm:px-4 whitespace-nowrap font-medium text-slate-800">${escapeHTML(formatPcs(r.pcs))}</td>
+            <td class="py-2.5 px-3 sm:py-3 sm:px-4 whitespace-nowrap text-slate-700">${escapeHTML(r.operator)}</td>
+            <td class="py-2.5 px-3 sm:py-3 sm:px-4 text-slate-700 whitespace-nowrap sm:whitespace-normal">${escapeHTML(r.konsumen)}</td>
+            <td class="py-2.5 px-3 sm:py-3 sm:px-4 whitespace-nowrap font-medium text-slate-700">${escapeHTML(r.deadline)}</td>
+            <td class="py-2.5 px-3 sm:py-3 sm:px-4 whitespace-nowrap">
+              <span class="px-2 sm:px-2.5 py-0.5 sm:py-1 text-[11px] sm:text-xs font-semibold rounded-full ${badgeClass}">${escapeHTML(r.keterangan)}</span>
+            </td>
+            <td class="py-2.5 px-3 sm:py-3 sm:px-4 text-slate-600 min-w-[180px] sm:min-w-0 sm:max-w-xs">${escapeHTML(r.catatan)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      setupRowScrollFadeIn();
+    }
+
+    // Efek Parallax Scroll + Mouse Move
+    let mouseNormX = 0;
+    let mouseNormY = 0;
+
+    function applyParallax() {
+      const scrollY = window.scrollY || 0;
+      document.querySelectorAll('.parallax-layer').forEach(el => {
+        const speed = parseFloat(el.dataset.parallaxSpeed || '0.1');
+        const axis = el.dataset.parallaxAxis || 'both';
+        const scrollOffsetY = scrollY * speed;
+        const moveX = axis === 'both' ? mouseNormX * speed * 90 : 0;
+        const moveY = axis === 'both' ? mouseNormY * speed * 90 + scrollOffsetY : scrollOffsetY;
+        el.style.transform = `translate3d(${moveX.toFixed(1)}px, ${moveY.toFixed(1)}px, 0)`;
+      });
+    }
+
+    window.addEventListener('scroll', applyParallax, { passive: true });
+    window.addEventListener('mousemove', e => {
+      mouseNormX = (e.clientX / window.innerWidth - 0.5) * 2;
+      mouseNormY = (e.clientY / window.innerHeight - 0.5) * 2;
+      applyParallax();
+    }, { passive: true });
+
+    // Efek 3D Tilt Parallax pada Kartu Ringkasan
+    document.querySelectorAll('.tilt-card').forEach(card => {
+      card.addEventListener('mousemove', e => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const rotateX = (-y * 8).toFixed(2);
+        const rotateY = (x * 8).toFixed(2);
+        card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-2px)`;
+      });
+
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = 'perspective(700px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    });
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeDetailModal();
+    });
+
+    loadData();
+    applyParallax();
+  </script>
+</body>
+</html>

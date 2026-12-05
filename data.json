@@ -1,0 +1,54 @@
+[
+  {
+    "id": 1,
+    "tanggal": "5 Desember",
+    "cabang": "Max Caheum",
+    "barang": "Satin Palece + Jahit",
+    "ukuran": "100 x 150 cm",
+    "pcs": 1,
+    "operator": "Munawar",
+    "konsumen": "Pak Adi",
+    "deadline": "7 Desember ",
+    "keterangan": "Sudah selesai",
+    "catatan": "Belum diambil"
+  },
+  {
+    "id": 2,
+    "tanggal": "5 Desember",
+    "cabang": "Uberprint",
+    "barang": "DTF",
+    "ukuran": "58 x 100",
+    "pcs": 2,
+    "operator": "Opik",
+    "konsumen": "Hadi",
+    "deadline": "Jam 14.00",
+    "keterangan": "Masih Proses",
+    "catatan": "Antri Print"
+  },
+  {
+    "id": 3,
+    "tanggal": "5 Desember",
+    "cabang": "Max Caheum",
+    "barang": "Kain TC + Jahit",
+    "ukuran": "100 x 120 cm",
+    "pcs": 1,
+    "operator": "Rangga",
+    "konsumen": "Pak Asep",
+    "deadline": "8 Desember",
+    "keterangan": "Belum di Proses",
+    "catatan": "-"
+  },
+  {
+    "id": 4,
+    "tanggal": "5 Desember",
+    "cabang": "Margacinta",
+    "barang": "Jersey Milano",
+    "ukuran": "S=10, M=2,L1",
+    "pcs": 13,
+    "operator": "Hilman",
+    "konsumen": "Damar",
+    "deadline": "12 Desember",
+    "keterangan": "Belum di Proses",
+    "catatan": "-"
+  }
+]
